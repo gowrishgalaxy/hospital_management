@@ -1,0 +1,51 @@
+{% set endpoint = request.endpoint or '' %}
+<nav class="navbar" aria-label="Primary navigation">
+    <div class="container nav-inner">
+        <div class="nav-brand">
+            <a href="{{ url_for('index') }}" class="brand-link" aria-label="MediTrack home">
+                <span class="brand-mark" aria-hidden="true">MT</span>
+                <span class="brand-text">
+                    <span>MediTrack</span>
+                    <small>Hospital Management</small>
+                </span>
+            </a>
+        </div>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open navigation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-panel" id="primary-navigation">
+            <ul class="nav-menu">
+                {% if current_user.is_authenticated %}
+                    {% if current_user.is_admin() %}
+                        <li><a class="{{ 'active' if endpoint == 'admin.dashboard' else '' }}" href="{{ url_for('admin.dashboard') }}">Dashboard</a></li>
+                        <li><a class="{{ 'active' if endpoint == 'admin.users' else '' }}" href="{{ url_for('admin.users') }}">Users</a></li>
+                        <li><a class="{{ 'active' if endpoint.startswith('admin.department') else '' }}" href="{{ url_for('admin.departments_list') }}">Departments</a></li>
+                        <li><a class="{{ 'active' if endpoint.startswith('admin.staff') else '' }}" href="{{ url_for('admin.staff_list') }}">Staff</a></li>
+                        <li><a class="{{ 'active' if endpoint.startswith('admin.hospital') else '' }}" href="{{ url_for('admin.hospitals_list') }}">Hospital</a></li>
+                        <li><a class="{{ 'active' if endpoint == 'admin.patients' else '' }}" href="{{ url_for('admin.patients') }}">Patients</a></li>
+                    {% elif current_user.is_staff() %}
+                        <li><a class="{{ 'active' if endpoint == 'staff.dashboard' else '' }}" href="{{ url_for('staff.dashboard') }}">Dashboard</a></li>
+                        <li><a class="{{ 'active' if endpoint == 'staff.hospital' else '' }}" href="{{ url_for('staff.hospital') }}">Hospital</a></li>
+                        <li><a class="{{ 'active' if endpoint == 'staff.patients' else '' }}" href="{{ url_for('staff.patients') }}">Patients</a></li>
+                        <li><a class="{{ 'active' if endpoint.startswith('staff.appointment') else '' }}" href="{{ url_for('staff.appointments') }}">Appointments</a></li>
+                        <li><a class="{{ 'active' if endpoint.startswith('staff.record') else '' }}" href="{{ url_for('staff.records') }}">Records</a></li>
+                    {% else %}
+                        <li><a class="{{ 'active' if endpoint == 'patient.dashboard' else '' }}" href="{{ url_for('patient.dashboard') }}">Dashboard</a></li>
+                        <li><a class="{{ 'active' if endpoint.startswith('patient.profile') else '' }}" href="{{ url_for('patient.profile') }}">Profile</a></li>
+                        <li><a class="{{ 'active' if endpoint.startswith('patient.appointment') else '' }}" href="{{ url_for('patient.appointments') }}">Appointments</a></li>
+                        <li><a class="{{ 'active' if endpoint.startswith('patient.record') else '' }}" href="{{ url_for('patient.records') }}">Records</a></li>
+                    {% endif %}
+                    <li class="nav-meta"><span class="nav-user"><span>{{ current_user.role|capitalize }}</span>{{ current_user.email }}</span></li>
+                    <li><a class="nav-logout" href="{{ url_for('auth.logout') }}">Logout</a></li>
+                {% else %}
+                    <li><a class="{{ 'active' if endpoint == 'auth.login' else '' }}" href="{{ url_for('auth.login') }}">Login</a></li>
+                    <li><a class="nav-cta {{ 'active' if endpoint == 'auth.register' else '' }}" href="{{ url_for('auth.register') }}">Register</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

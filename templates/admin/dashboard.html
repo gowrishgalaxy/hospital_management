@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - Hospital Management{% endblock %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+<p class="muted">Overview of the hospital management system.</p>
+
+<div class="dashboard-cards">
+    <a href="{{ url_for('admin.users') }}" class="card card-link">
+        <span class="card-value">{{ user_count }}</span>
+        <span class="card-label">Users</span>
+    </a>
+    <a href="{{ url_for('admin.staff_list') }}" class="card card-link">
+        <span class="card-value">{{ staff_count }}</span>
+        <span class="card-label">Staff</span>
+    </a>
+    <a href="{{ url_for('admin.patients') }}" class="card card-link">
+        <span class="card-value">{{ patient_count }}</span>
+        <span class="card-label">Patients</span>
+    </a>
+    <a href="{{ url_for('admin.departments_list') }}" class="card card-link">
+        <span class="card-value">{{ department_count }}</span>
+        <span class="card-label">Departments</span>
+    </a>
+    <a href="{{ url_for('admin.hospitals_list') }}" class="card card-link">
+        <span class="card-value">{{ hospital_count }}</span>
+        <span class="card-label">Hospital</span>
+    </a>
+</div>
+
+<section class="dashboard-section quick-actions" aria-labelledby="admin-quick-actions-title">
+    <div class="section-heading">
+        <div>
+            <h2 id="admin-quick-actions-title">Quick actions</h2>
+            <p class="muted">Manage the system records from one place.</p>
+        </div>
+    </div>
+    <ul class="quick-link-grid">
+        <li>
+            <a href="{{ url_for('admin.users') }}" data-icon="US">
+                <span>
+                    <strong>All users</strong>
+                    <small>Review account roles and status</small>
+                </span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('admin.departments_list') }}" data-icon="DP">
+                <span>
+                    <strong>Departments</strong>
+                    <small>Add, edit, and organize services</small>
+                </span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('admin.staff_list') }}" data-icon="ST">
+                <span>
+                    <strong>Hospital staff</strong>
+                    <small>Manage staff profiles and access</small>
+                </span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('admin.hospitals_list') }}" data-icon="H">
+                <span>
+                    <strong>Hospital</strong>
+                    <small>Update the active hospital record</small>
+                </span>
+            </a>
+        </li>
+        <li>
+            <a href="{{ url_for('admin.patients') }}" data-icon="PT">
+                <span>
+                    <strong>Patient list</strong>
+                    <small>View registered patient records</small>
+                </span>
+            </a>
+        </li>
+    </ul>
+</section>
+{% endblock %}
